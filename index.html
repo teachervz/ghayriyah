@@ -253,6 +253,19 @@ body.idle{cursor:none}
 .mf-fb{min-height:40px;font:800 24px var(--f-ui)}
 .mf-fb.ok{color:var(--ok)} .mf-fb.bad{color:var(--bad)}
 
+/* — قوانين الصف — */
+.rules{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:26px;min-height:0}
+.rule{position:relative;display:flex;align-items:center;gap:24px;padding:20px 34px;text-align:start;cursor:pointer;transition:transform .2s,border-color .3s,background .3s}
+.rule:hover{transform:translateY(-5px)}
+.rule .r-ico{font-size:70px;flex:none;width:110px;height:110px;border-radius:50%;background:var(--p100);display:grid;place-items:center}
+.rule .r-txt{font:700 40px/1.6 var(--f-text);color:var(--ink)}
+.rule.done{border-color:var(--ok);background:var(--okbg)}
+.rule.done .r-ico{background:#fff}
+.rule.done::after{content:'✓';position:absolute;top:12px;left:22px;font:900 46px var(--f-ui);color:var(--ok)}
+.hl-grid.hl-flex{display:flex;flex-wrap:wrap;justify-content:center;align-content:stretch}
+.hl-flex .hl-card{width:calc((100% - (var(--cols) - 1) * 22px) / var(--cols))}
+.mf-a{font-size:30px}
+
 /* — الأهداف — */
 .goals{flex:1;display:flex;gap:40px;align-items:center;justify-content:center}
 .goal{flex:1;max-width:500px;min-height:430px;position:relative;padding:70px 34px 40px;text-align:center;cursor:pointer;
@@ -319,6 +332,17 @@ body.idle{cursor:none}
 .hl-card .blank{min-width:230px;height:62px;font-size:36px}
 .hl-card .wchip{margin:0;font-size:28px;padding:0 16px}
 .slide .final.hl-final{min-height:96px}
+.hl-grid.hl-flex{gap:16px}
+.hl-flex .hl-card{padding:6px 14px;gap:4px}
+.hl-flex .hl-txt{font-size:29px;line-height:1.4}
+.hl-flex .hl-place{font-size:23px}
+.hl-flex .blank{height:50px;font-size:30px;min-width:190px}
+.hl-flex .wchip{font-size:23px}
+.hl-quote.compact{padding:4px 30px;margin-bottom:12px}
+.hl-quote.compact .q-txt{font-size:36px;line-height:1.45}
+.hl-quote.compact .q-src{font-size:22px}
+.hl-quote.compact ~ .final.hl-final{min-height:80px}
+.hl-quote.compact ~ .final .final-box{font-size:34px;line-height:1.5;padding:6px 34px}
 
 /* — التعريف التدريجي (أستنتج) — */
 .def-lead{margin:0;text-align:center;font:700 46px/1.7 var(--f-text);color:var(--p700)}
@@ -840,39 +864,51 @@ const LESSON = {
 
 const SLIDES = [
 
-  /* ① الغلاف */
+  /* ① ترحيب */
   { type:'cover', anim:'zoom',
     pill:'لغتي الجميلة • التّواصلُ اللّغويُّ • التّواصلُ الشّفهيُّ',
-    greeting:'صباحُ الإبداعِ يا متحدّثاتِ المستقبلِ 🎤 مستعدّاتٌ للمسابقةِ؟',
-    title:'عَرْضٌ شَفَهِيٌّ<br>لِسِيرَةٍ غَيْرِيَّةٍ',
-    subtitle:'مَنْ هُوَ؟ 🤔 مَنْ هِيَ؟ — نحكي سِيَرَ قدواتِنا',
-    meta:'👩‍🏫 المعلّمة: نسيم الشهراني\n{date}',
+    greeting:'صباحُ الإبداعِ يا متحدّثاتِ المستقبلِ 🎤',
+    title:'أهلًا وسهلًا<br>بالمُبدِعات',
+    subtitle:'مستعدّاتٌ لرحلةٍ ممتعةٍ في عالمِ التّواصلِ الشّفهيِّ؟ 🌷',
+    meta:'👩‍🏫 المعلّمة: ميعاد السلمي',
     startBtn:'لِنبدأ 🚀',
     floaties:[ { e:'🎤', at:'left:170px;top:190px' }, { e:'🌸', at:'right:170px;top:200px' },
                { e:'✨', at:'left:260px;top:560px' }, { e:'🏆', at:'right:250px;top:560px' } ] },
 
+  /* قوانين الصف */
+  { type:'rules', anim:'slide', strategy:'📋 قوانينُ صفِّنا',
+    title:'قوانينُ الصّفِّ',
+    intro:'اضغطي على القانونِ إذا التزمتِ به ✅',
+    rules:[
+      { icon:'👂', text:'أُنصتُ للمتحدّثةِ ولا أُقاطعُها' },
+      { icon:'✋', text:'أرفعُ يدي قبلَ الكلامِ' },
+      { icon:'🤝', text:'أحترمُ زميلاتي وأتعاونُ معهنّ' },
+      { icon:'🗣️', text:'أتحدّثُ باللّغةِ الفصحى' },
+      { icon:'⏱️', text:'ألتزمُ بالوقتِ المحدّدِ' },
+      { icon:'🌟', text:'أُشاركُ بفاعليّةٍ وحماسٍ' },
+    ],
+    pledgeBtn:'🤝 نتعهّدُ بالالتزامِ' },
+
+  /* الوحدة — اكتبي اسم الوحدة في title */
+  { type:'cover', anim:'zoom',
+    pill:'📚 الوحدةُ',
+    title:'اسمُ الوحدةِ',
+    subtitle:'التّواصلُ اللّغويُّ ← التّواصلُ الشّفهيُّ 🎤',
+    floaties:[ { e:'📚', at:'left:200px;top:220px' }, { e:'✏️', at:'right:200px;top:240px' } ] },
+
   /* ② شريط الذكريات — مراجعة: السيرة الذاتية والغيرية */
   { type:'memories', anim:'slide',
     peek:{ who:'pencil', at:'bottom-left', say:'تتذكّرين هذا؟ 🤔' }, strategy:'🎞️ شريطُ الذكريات',
-    title:'نسترجعُ ما تعلّمناه عن السِّيَرِ',
-    intro:'السّيرةُ الذّاتيّةُ والغيريّةُ 🎬 اضغطي على الإطارِ لتظهرَ الذكرى',
+    title:'نسترجعُ ما تعلّمناه',
+    intro:'مراجعةٌ سريعةٌ 🎬 اضغطي على الإطارِ لتظهرَ الذكرى',
     frames:[
+      { icon:'🗣️', q:'ما أقسامُ التّواصلِ اللّغويِّ؟', a:'*التّواصلُ الشّفهيُّ*<br>و*التّواصلُ الكتابيُّ*' },
+      { icon:'✂️', q:'عرّفي التّلخيصَ؟', a:'إعادةُ كتابةِ النّصِّ *بإيجازٍ* معَ المحافظةِ على *أفكارِه الرّئيسةِ*' },
+      { icon:'🧩', q:'ما طرقُ التّلخيصِ؟', a:'*الحذفُ*، و*التّعميمُ*، و*اختيارُ الأفكارِ الرّئيسةِ*' },
       { icon:'📜', q:'ما السّيرةُ؟', a:'حكايةُ *حياةِ إنسانٍ*: نشأتُه وأعمالُه ومواقفُه' },
-      { icon:'🙋‍♀️', q:'ما السّيرةُ الذّاتيّةُ؟', a:'يكتبُها الإنسانُ *عن نفسِه*' },
-      { icon:'👥', q:'ما السّيرةُ الغيريّةُ؟', a:'يكتبُها الكاتبُ *عن غيرِه*' },
-      { icon:'🌟', q:'لماذا نقرأُ سِيَرَ العظماءِ؟', a:'*لنقتديَ بهم* ونتعلّمَ من مواقفِهم' },
       { icon:'🎯', quiz:{ q:'كتبَ مؤلّفٌ كتابًا عن حياةِ:', word:'الفاروقِ عمرَ', choices:['سيرةٌ غيريّةٌ','سيرةٌ ذاتيّةٌ'], correct:0 } },
     ],
     nextBtn:'🎬 الذكرى التالية' },
-
-  /* ③ الأهداف */
-  { type:'goals', anim:'fade', strategy:'🎯 أهدافُنا اليوم',
-    title:'أهدافُ الدَّرسِ',
-    goals:[
-      { icon:'📝', text:'أُعِدُّ عرضًا شفهيًّا عن سيرةِ قدوةٍ.' },
-      { icon:'🎤', text:'أُراعي آدابَ التّحدّثِ وأوظّفُ وسائلَ التّعبيرِ الشّفهيّةِ.' },
-      { icon:'🏆', text:'أُقدِّمُ العرضَ بأسلوبِ المسابقةِ: مَن هو؟ مَن هي؟' },
-    ] },
 
   /* ④ تهيئة بالذكاء الاصطناعي — صوت مولَّد (ElevenLabs) + نصّ يظهر مع الكلام */
   { type:'aiIntro', anim:'zoom', strategy:'🤖 تهيئةٌ بالذّكاءِ الاصطناعيِّ',
@@ -890,6 +926,22 @@ const SLIDES = [
     ],
     answer:'أمُّ المؤمنينَ عائشةُ بنتُ أبي بكرٍ الصّدّيقِ رضي الله عنهما',
     note:'🤲 الصّدّيقةُ بنتُ الصّدّيقِ.. قدوةٌ في *طلبِ العلمِ* وتعليمِه' },
+
+  /* عنوان الدرس */
+  { type:'cover', anim:'zoom',
+    pill:'📖 عنوانُ الدّرسِ',
+    title:'عَرْضٌ شَفَهِيٌّ<br>لِسِيرَةٍ غَيْرِيَّةٍ',
+    subtitle:'مَنْ هُوَ؟ 🤔 مَنْ هِيَ؟ — نحكي سِيَرَ قدواتِنا',
+    floaties:[ { e:'🎤', at:'left:200px;top:220px' }, { e:'🏆', at:'right:200px;top:240px' } ] },
+
+  /* ③ الأهداف */
+  { type:'goals', anim:'fade', strategy:'🎯 أهدافُنا اليوم',
+    title:'أهدافُ الدَّرسِ',
+    goals:[
+      { icon:'📝', text:'أُعِدُّ عرضًا شفهيًّا عن سيرةِ قدوةٍ.' },
+      { icon:'🎤', text:'أُراعي آدابَ التّحدّثِ وأوظّفُ وسائلَ التّعبيرِ الشّفهيّةِ.' },
+      { icon:'🏆', text:'أُقدِّمُ العرضَ بأسلوبِ المسابقةِ: مَن هو؟ مَن هي؟' },
+    ] },
 
   /* ⑤ أمور لا بدّ من مراعاتها قبل التحدّث */
   { type:'flip', anim:'slide', strategy:'🃏 أكتشفُ', zoom:true,
@@ -969,92 +1021,15 @@ const SLIDES = [
     conclBtn:'🏆 سرُّ أسلوبِ المسابقةِ',
     conclusion:'أبدأُ *بالمعلومةِ الأصعبِ* وأختمُ *بالأسهلِ*، ولا أذكرُ *اسمَ القدوةِ* إلّا في النّهايةِ.' },
 
-  /* ⑪ مَن هي؟ — أسماء بنت يزيد */
-  { type:'whois', anim:'zoom', strategy:'🏆 مسابقةُ مَنْ هِيَ؟',
-    title:'النّموذجُ الأوّلُ', who:'هي', icon:'⚔️',
-    clues:[
-      'سكنتْ *دمشقَ*، وعاشتْ إلى عهدِ يزيدَ بنِ معاويةَ، ودُفنتْ بمقبرةِ (البابِ الصّغيرِ).',
-      'قتلتْ بعمودِ خبائِها يومَ *اليرموكِ* تسعةً من الرّومِ.',
-      'روتْ عن النّبيِّ ﷺ *جملةَ أحاديثَ*.',
-      'من المبايعاتِ المجاهداتِ، حضرتْ *بيعةَ الرّضوانِ*.',
-      'بنتُ عمِّ *مُعاذِ بنِ جبلٍ* رضي الله عنه.',
-    ],
-    answer:'أمُّ سلمةَ: أسماءُ بنتُ يزيدَ رضي الله عنها',
-    note:'🤲 ربطٌ بالدّينِ: المرأةُ المسلمةُ *شجاعةٌ* تُدافعُ عن دينِها' },
-
-  /* ⑫ مَن هو؟ — أبو العاص بن الربيع */
-  { type:'whois', anim:'zoom', strategy:'🏆 مسابقةُ مَنْ هُوَ؟',
-    peek:{ who:'book', at:'right' },
-    title:'النّموذجُ الثّاني', who:'هو', icon:'🤝',
-    clues:[
-      'ماتَ في شهرِ *ذي الحجّةِ* سنةَ ١٢هـ.',
-      'من *تجّارِ قريشٍ* وأُمَنائِهم.',
-      'أسلمَ قبلَ *الحديبيةِ* بخمسةِ أشهرٍ.',
-      'ابنُ أختِ أمِّ المؤمنينَ *خديجةَ* رضي الله عنها.',
-      'والدُ *أُمامةَ* التي كانَ النّبيُّ ﷺ يحملُها في صلاتِه.',
-      'صِهرُ رسولِ اللهِ ﷺ، وزوجُ *كُبرى بناتِه* رضي الله عنهنّ.',
-    ],
-    answer:'أبو العاصِ بنُ الرّبيعِ رضي الله عنه',
-    note:'🤲 ربطٌ بالدّينِ: تعلّمتُ منه *الأمانةَ* وحُسنَ التّعاملِ' },
-
-  /* ⑬ مَن هو؟ — أبو طلحة */
-  { type:'whois', anim:'zoom', strategy:'🏆 مسابقةُ مَنْ هُوَ؟',
-    title:'النّموذجُ الثّالثُ', who:'هو', icon:'🏹',
-    clues:[
-      'ماتَ *بالمدينةِ* سنةَ أربعٍ وثلاثينَ، وهو يومئذٍ ابنُ سبعينَ.',
-      'شهدَ *العقبةَ* معَ السّبعينَ من الأنصارِ.',
-      'آخى الرّسولُ ﷺ بينَه وبينَ *الأرقمِ بنِ أبي الأرقمِ*.',
-      'من *الرُّماةِ* المذكورينَ من الصّحابةِ.',
-      'يومَ *أُحُدٍ* كانَ يرمي بينَ يدَي رسولِ اللهِ ﷺ ويقولُ: «نحري دونَ نحرِك».',
-      'قالَ عنه الرّسولُ ﷺ: «لَصوتُ ... في الجيشِ *خيرٌ من ألفِ رجلٍ*».',
-    ],
-    answer:'أبو طلحةَ زيدُ بنُ سهلٍ رضي الله عنه',
-    note:'🤲 ربطٌ بالدّينِ: تعلّمتُ منه *حبَّ النّبيِّ ﷺ* والتّضحيةَ' },
-
-  /* ⑭ ربطٌ بالدين */
-  { type:'homeland', anim:'slide', strategy:'🕌 ربطٌ بالدّينِ',
-    peek:{ who:'pencil', at:'bottom-left', say:'قدوتُنا الأولى ﷺ 🤍' },
-    title:'ماذا تعلّمتُ من قدواتي؟',
-    quote:'﴿ لَّقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ ﴾',
-    source:'سورة الأحزاب: ٢١',
-    cols:2,
-    cards:[
-      { icon:'⚔️', place:'أسماءُ بنتُ يزيدَ', text:'تعلّمتُ منها ___ في الدّفاعِ عن الدّينِ.', answer:'الشّجاعةَ', chip:'قتلتْ *تسعةً من الرّومِ* يومَ اليرموكِ' },
-      { icon:'🤝', place:'أبو العاصِ بنُ الرّبيعِ', text:'تعلّمتُ منه ___ في التّعاملِ.', answer:'الأمانةَ', chip:'كانَ من *أُمَناءِ* قريشٍ' },
-      { icon:'🏹', place:'أبو طلحةَ', text:'تعلّمتُ منه ___ والفداءَ.', answer:'التّضحيةَ', chip:'«*نحري دونَ نحرِك*» يومَ أُحُدٍ' },
-      { icon:'🌙', place:'قدوتُنا الأولى', text:'أعظمُ قدوةٍ لنا ___ ﷺ.', answer:'رسولُ اللهِ', chip:'*أُسوةٌ حسنةٌ* لكلِّ مسلمٍ' },
-    ],
-    finalBtn:'🤍 لماذا نقرأُ سِيَرَ الصّحابةِ؟',
-    final:'نقرأُ سِيَرَ الصّحابةِ *لنقتديَ بهم*؛ فهم خيرُ جيلٍ تربّى على يدِ رسولِ اللهِ ﷺ 🤍' },
-
-  /* ⑮ مَن هو؟ — ربطٌ بالوطن: الملك عبدالعزيز */
-  { type:'whois', anim:'zoom', strategy:'🇸🇦 ربطٌ بالوطنِ',
-    peek:{ who:'pencil', at:'bottom-left', say:'وطني فخري 💚' },
-    title:'مَن هو؟ من قدواتِ وطني', who:'هو', icon:'🏰',
-    clues:[
-      'نشأَ في *الكويتِ* معَ أسرتِه في صِغَرِه.',
-      'في عهدِه اكتُشِفَ *النّفطُ* في بلادِنا.',
-      'تُوفّيَ في *الطّائفِ* سنةَ ١٣٧٣هـ.',
-      'استعادَ *الرّياضَ* سنةَ ١٣١٩هـ معَ رجالٍ قليلينَ.',
-      'وحّدَ البلادَ، وأعلنَ اسمَ *المملكةِ العربيّةِ السّعوديّةِ* سنةَ ١٣٥١هـ.',
-    ],
-    answer:'الملكُ عبدُالعزيزِ بنُ عبدِالرّحمنِ آل سعود — طيّبَ اللهُ ثراه',
-    note:'💚 ربطٌ بالوطنِ: تعلّمتُ منه *العزيمةَ* و*حبَّ الوطنِ*' },
-
-  /* ⑯ قدوات ومناسبات من وطني */
-  { type:'homeland', anim:'zoom', strategy:'🇸🇦 أفخرُ بوطني',
+  /* ⑯ قدوات نفخر بها — عصف ذهني */
+  { type:'brainstorm', anim:'zoom', strategy:'🧠 عصفٌ ذهنيّ',
+    peek:{ who:'pencil', at:'bottom-left', say:'فكّري بإبداعٍ 💡' },
     title:'قدواتٌ نفخرُ بها',
-    intro:'اضغطي «؟» لتكتشفي.. وكلُّ واحدةٍ منها تصلحُ *لعرضٍ شفهيٍّ* رائعٍ 🎤',
-    cards:[
-      { icon:'🏰', place:'المؤسِّسُ', text:'وحّدَ المملكةَ الملكُ ___ رحمه الله.', answer:'عبدُالعزيزِ', chip:'أُعلِنَ التّوحيدُ سنةَ *١٣٥١هـ*' },
-      { icon:'🚀', place:'الفضاءُ', text:'أوّلُ رائدِ فضاءٍ عربيٍّ مسلمٍ: الأميرُ ___', answer:'سلطانُ بنُ سلمانَ', chip:'صعدَ إلى الفضاءِ سنةَ *١٩٨٥م*' },
-      { icon:'👩‍🚀', place:'الفضاءُ', text:'أوّلُ رائدةِ فضاءٍ سعوديّةٍ: ___', answer:'ريانةُ برناوي', chip:'صعدتْ إلى الفضاءِ سنةَ *٢٠٢٣م*' },
-      { icon:'🌟', place:'رؤيةُ ٢٠٣٠', text:'أطلقَ الرّؤيةَ وليُّ العهدِ ___', answer:'الأميرُ محمّدُ بنُ سلمانَ', chip:'أُطلقتِ الرّؤيةُ سنةَ *٢٠١٦م*' },
-      { icon:'📜', place:'يومُ التّأسيسِ', text:'نحتفلُ بيومِ التّأسيسِ في ___', answer:'٢٢ فبراير', chip:'ذكرى تأسيسِ *الدّولةِ السّعوديّةِ الأولى*' },
-      { icon:'💚', place:'اليومُ الوطنيُّ', text:'نحتفلُ باليومِ الوطنيِّ في ___', answer:'٢٣ سبتمبر', chip:'ذكرى *توحيدِ المملكةِ*' },
-    ],
-    finalBtn:'🇸🇦 رسالةٌ لوطني',
-    final:'وطني مليءٌ *بالقدوات*.. ابحثي عن قدوتِكِ، واحكي سيرتَها *بفخرٍ* 💚' },
+    question:'كيفَ يمكنُكِ تقديمُ سيرةِ شخصيّةٍ تاريخيّةٍ لجذبِ انتباهِ *الأطفالِ*؟ 👧👦',
+    center:'جذبُ انتباهِ<br>الأطفالِ',
+    seconds:120,
+    suggestions:['أحكيها كقصّةٍ مشوّقةٍ 📖','أرتدي زيًّا يُمثّلُها 🎭','بصوتٍ مُعبِّرٍ 🎤','صورٌ ورسوماتٌ 🖼️','أسئلةُ «مَن هو؟» 🤔',
+                 'أبدأُ بموقفٍ مثيرٍ ⚡','لغةٌ بسيطةٌ قريبةٌ 💬','دُمى ومسرحٌ صغيرٌ 🧸','أُشركُ الأطفالَ ✋'] },
 
   /* ⑰ أؤدّي بإتقان */
   { type:'choose', anim:'slide', strategy:'🎯 أُؤدّي بإتقانٍ',
@@ -1071,13 +1046,13 @@ const SLIDES = [
         options:['باللّهجةِ العامّيّةِ','بالفصحى اليسيرةِ','بكلماتٍ أجنبيّةٍ'], correct:1 },
     ] },
 
-  /* ⑱ مسابقة الصف — تعلّم تعاوني */
+  /* ⑱ تحدّي الصف — تعلّم تعاوني */
   { type:'groups', anim:'fade', strategy:'🌷 تعلُّمٌ تعاونيّ',
-    title:'مسابقةُ الصّفِّ: مَن هو؟ مَن هي؟',
-    task:'نتنافسُ في مجموعاتٍ لنحكيَ سيرةَ قدوةٍ 🏆',
+    title:'تحدّي الصّفِّ: مَن هو؟ مَن هي؟',
+    task:'نتحدّى في مجموعاتٍ لنحكيَ سيرةَ قدوةٍ 🏆',
     steps:[
       'تختارُ المجموعةُ *قدوةً* من الصّحابةِ أو من قدواتِ الوطنِ 🌟',
-      'تكتبُ *خمسَ معلوماتٍ* مرتّبةً من الأصعبِ إلى الأسهلِ ✍️',
+      'تكتبُ *خمسَ معلوماتٍ متنوّعةً* عن الشّخصيّةِ ✍️',
       'تُلقي المتحدّثةُ العرضَ *دونَ ذكرِ الاسمِ* بصوتٍ مُعبِّرٍ ووجهٍ بشوشٍ 🎤',
       'مَن تعرفُ القدوةَ أوّلًا تكسبُ مجموعتُها *نجمةً* ⭐',
     ],
@@ -1085,13 +1060,30 @@ const SLIDES = [
     seconds:300,
     groups:['🌼 الياسمين','🌹 الجوري','💜 اللافندر','🌷 التوليب'] },
 
+  /* ⑭ ربطٌ بالدين والوطن */
+  { type:'homeland', anim:'slide', strategy:'🕌🇸🇦 ربطٌ بالدّينِ والوطنِ',
+    peek:{ who:'pencil', at:'bottom-left', say:'ديني ووطني فخري 💚' },
+    title:'قدواتٌ من ديني ووطني',
+    quote:'﴿ لَّقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ ﴾',
+    source:'سورة الأحزاب: ٢١',
+    cols:3, center:true,
+    cards:[
+      { icon:'🌙', place:'قدوتُنا الأولى', text:'أعظمُ قدوةٍ لنا ___ ﷺ.', answer:'رسولُ اللهِ', chip:'*أُسوةٌ حسنةٌ* لكلِّ مسلمٍ' },
+      { icon:'🌟', place:'رؤيةُ ٢٠٣٠', text:'أطلقَ الرّؤيةَ وليُّ العهدِ الأميرُ ___', answer:'محمّدُ بنُ سلمانَ', chip:'تعلّمتُ منه *الطّموحَ*' },
+      { icon:'🏰', place:'المؤسِّسُ', text:'وحّدَ المملكةَ الملكُ ___ رحمه الله.', answer:'عبدُالعزيزِ', chip:'تعلّمتُ منه *العزيمةَ وحبَّ الوطنِ*' },
+      { icon:'🚀', place:'الفضاءُ', text:'أوّلُ رائدِ فضاءٍ عربيٍّ مسلمٍ: الأميرُ ___', answer:'سلطانُ بنُ سلمانَ', chip:'تعلّمتُ منه أنّ *الطّموحَ لا حدودَ له*' },
+      { icon:'🤍', place:'الصّدّيقُ', text:'أوّلُ مَن أسلمَ من الرّجالِ، ورفيقُ الهجرةِ: ___', answer:'أبو بكرٍ', chip:'تعلّمتُ منه *الصّدقَ والوفاءَ*' },
+    ],
+    finalBtn:'💚 لماذا نقرأُ سِيَرَ القدواتِ؟',
+    final:'نقرأُ سِيَرَ القدواتِ *لنقتديَ بهم*.. فديننا ووطننا *مليئانِ بالقدوات* 💚' },
+
   /* ⑲ تقييم الأقران */
   { type:'rubric', anim:'slide', strategy:'🌟 تقييمُ الأقرانِ',
     peek:{ who:'cup', at:'left' },
     title:'بطاقةُ تقييمِ العرضِ',
     intro:'نُقيّمُ عرضَ زميلتِنا بالنّجومِ ⭐ (من ١ إلى ٣)',
     criteria:[
-      { icon:'🧠', text:'رتّبتِ الأفكارَ من الأصعبِ إلى الأسهلِ.' },
+      { icon:'🧠', text:'رتّبتِ الأفكارَ ونظّمتْها.' },
       { icon:'🗣️', text:'تحدّثتْ بالفصحى اليسيرةِ معَ صحّةِ الضّبطِ.' },
       { icon:'🎤', text:'وظّفتِ النّبرَ والتّنغيمَ والوصلَ والوقفَ.' },
       { icon:'😊', text:'استخدمتْ تعبيراتِ الوجهِ وحركةَ اليدينِ.' },
@@ -1104,12 +1096,12 @@ const SLIDES = [
     question:'أرادتْ هندُ تقديمَ عرضِها بأسلوبِ المسابقةِ «مَن هي؟».. فما الصّوابُ؟',
     options:[
       { icon:'📛', text:'تذكرُ اسمَ القدوةِ أوّلًا' },
-      { icon:'🧩', text:'تبدأُ بالأصعبِ وتُخفي الاسمَ' },
+      { icon:'🧩', text:'تلتزمُ بالوقتِ وتُخفي الاسمَ' },
       { icon:'📄', text:'تقرأُ من الورقةِ بسرعةٍ' },
       { icon:'🙈', text:'لا تنظرُ إلى زميلاتِها' },
     ],
     correct:1,
-    explain:'في أسلوبِ المسابقةِ نبدأُ *بالمعلومةِ الأصعبِ*، ونُخفي *اسمَ القدوةِ* حتّى النّهايةِ 🏆' },
+    explain:'في أسلوبِ المسابقةِ نلتزمُ *بالوقتِ المحدّدِ*، ونُخفي *اسمَ القدوةِ* حتّى النّهايةِ 🏆' },
 
   /* ㉑ تقييم ذاتي */
   { type:'exit', anim:'slide', strategy:'🪞 تقييمٌ ذاتيّ',
@@ -1125,10 +1117,9 @@ const SLIDES = [
     message:'تعلّمنا كيفَ نُعِدُّ *عرضًا شفهيًّا* لسيرةِ قدوةٍ، ونُلقيه *بصوتٍ مُعبِّرٍ* و*وجهٍ بشوشٍ* 💖',
     homeworkTitle:'📌 الواجبُ المنزليُّ',
     homework:[
-      'أُعِدُّ في منزلي عرضًا شفهيًّا عن سيرةِ *قدوةٍ من قدواتِ وطنِنا* (رجلًا كانَ أو امرأةً).',
-      'أُرتّبُ معلوماتِه من *الأصعبِ إلى الأسهلِ*، وأُقدّمُه أمامَ صفّي *دونَ ذكرِ اسمِه*.',
       'أعودُ إلى *مشروعِ الوحدةِ*، وأُكمِلُ إنجازَه على ضوءِ ما درستُ.',
     ],
+    quote:'📲 حلُّ الواجبِ في منصّةِ مدرستي',
     clapBtn:'👏 صفّقنَ لأنفسِكنّ' },
 ];
 /* ═══════════════════ نهاية الإعدادات — لا حاجة لتعديل ما بعدها ═══════════════════ */
@@ -1444,6 +1435,20 @@ R.memories = s => {
     h('div', { class: 'strip rv' }, frames),
     h('div', { class: 'btn-row rv', style: 'margin-top:20px' }, count, nextBtn)];
 };
+
+/* قوانين الصف — بطاقاتٌ تُعلَّم بالضغط + زرّ التعهّد */
+R.rules = s => [head(s),
+  s.intro ? rich(s.intro, 'p', 'intro rv') : null,
+  h('div', { class: 'rules' },
+    s.rules.map(r => h('div', { class: 'rule card rv', onclick: e => {
+      const el = e.currentTarget; el.classList.toggle('done'); if (el.classList.contains('done')) sfx.ding();
+    } }, h('span', { class: 'r-ico' }, r.icon), rich(r.text, 'span', 'r-txt')))),
+  s.pledgeBtn ? h('div', { class: 'btn-row rv', style: 'margin-top:24px' },
+    h('button', { type: 'button', class: 'btn yellow', onclick: e => {
+      e.currentTarget.closest('.slide').querySelectorAll('.rule').forEach(r => r.classList.add('done'));
+      clap(); confetti(innerWidth / 2, innerHeight / 2, 120);
+    } }, s.pledgeBtn)) : null,
+];
 
 /* ③ الأهداف */
 R.goals = s => [head(s),
@@ -1882,10 +1887,10 @@ R.cover = s => [
   (s.floaties || []).map((f, i) => h('div', { class: 'floaty', style: `${f.at};animation-delay:${i * .7}s` }, f.e)),
   h('div', { class: 'cover' },
     h('div', { class: 'cover-pill rv' }, s.pill),
-    rich(s.greeting, 'p', 'cover-greet rv'),
+    s.greeting ? rich(s.greeting, 'p', 'cover-greet rv') : null,
     h('div', { class: 'cover-cloud rv' }, rich(s.title, 'h1', 'cover-title')),
-    rich(s.subtitle, 'p', 'cover-sub rv'),
-    h('div', { class: 'cover-meta rv' }, s.meta.replace('{date}', hijriAr())),
+    s.subtitle ? rich(s.subtitle, 'p', 'cover-sub rv') : null,
+    s.meta ? h('div', { class: 'cover-meta rv' }, s.meta.replace('{date}', hijriAr())) : null,
     s.startBtn ? h('button', { type: 'button', class: 'btn rv', onclick: () => next() }, s.startBtn) : null),
 ];
 
@@ -2062,10 +2067,10 @@ R.homeland = s => {
     final.replaceChildren(rich(s.final, 'div', 'final-box card pop')); celebrate(final, 70);
   } }, s.finalBtn));
   return [head(s),
-    s.quote ? h('div', { class: 'hl-quote card rv' }, rich(s.quote, 'div', 'q-txt'),
+    s.quote ? h('div', { class: 'hl-quote card rv' + (s.center ? ' compact' : '') }, rich(s.quote, 'div', 'q-txt'),
       s.source ? h('div', { class: 'q-src' }, '📜 ' + s.source) : null) : null,
     s.intro ? rich(s.intro, 'p', 'intro rv') : null,
-    h('div', { class: 'hl-grid', style: `grid-template-columns:repeat(${s.cols || 3},1fr)` },
+    h('div', { class: 'hl-grid' + (s.center ? ' hl-flex' : ''), style: s.center ? `--cols:${s.cols || 3}` : `grid-template-columns:repeat(${s.cols || 3},1fr)` },
       s.cards.map(c => {
         const wch = h('div', { class: 'wchip', html: fmtRich(c.chip) });
         const [pre, post = ''] = c.text.split('___');
