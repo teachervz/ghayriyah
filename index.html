@@ -810,6 +810,150 @@ body.side #controls #cHome{order:6;font-size:0} body.side #cHome::before{content
   max-width:min(92vw,560px);background:rgba(40,25,45,.94);color:#fff;font:700 15px/1.6 var(--f-ui);
   padding:12px 18px;border-radius:16px;text-align:center;opacity:0;pointer-events:none;transition:all .35s ease}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* =====================================================================
+   ⚙️ شرائح المعلّمة المضافة + القرعة + صفحة الإعدادات
+   ===================================================================== */
+/* — شريحة نصّ — */
+.tx{flex:1;min-height:0;display:flex;align-items:center;gap:50px;padding:30px 70px;margin-top:14px}
+.tx-emoji{font-size:170px;line-height:1;filter:drop-shadow(0 10px 14px rgba(122,50,96,.18))}
+.tx-list{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.tx-list li{font:700 var(--fs,44px)/1.6 var(--f-text);position:relative;padding-right:60px}
+.tx-list li::before{content:'🌸';position:absolute;right:0;top:.25em;font-size:.8em}
+/* — شريحة صورة — */
+.im{flex:1;min-height:0;margin:14px 0 0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.im-box{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
+.im-box img{max-width:100%;max-height:100%;object-fit:contain;border-radius:28px;border:8px solid #fff;box-shadow:var(--shadow)}
+.im figcaption{font:700 38px/1.5 var(--f-text);color:var(--p800);background:#fff;padding:6px 34px;border-radius:99px;box-shadow:var(--shadow)}
+
+/* — القرعة — */
+#cDraw{background:var(--p600)!important}
+#controls #cDraw[hidden]{display:none!important}
+body.side #controls #cDraw{order:0;font-size:0} body.side #cDraw::before{content:'🎲'}
+body.side #controls #cEdit{order:7;font-size:0} body.side #cEdit::before{content:'⚙️'}
+#controls #cDraw,#controls #cEdit,#controls #cPen{font-size:30px;padding:12px 22px}
+body.side #controls #cPen{order:8;font-size:0} body.side #cPen::before{content:'✏️'}
+#draw{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+  background:rgba(92,37,71,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#draw.on{opacity:1;pointer-events:auto}
+.dr-card{position:relative;width:1100px;min-height:640px;background:#fff;border-radius:48px;border:6px solid var(--p300);
+  box-shadow:0 30px 70px rgba(92,37,71,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:30px;padding:50px 60px;transform:scale(.85);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#draw.on .dr-card{transform:none}
+.dr-x{position:absolute;top:26px;left:26px}
+.dr-title{font:900 44px var(--f-ui);color:#fff;background:var(--p700);padding:10px 40px;border-radius:99px}
+.dr-reel{min-width:700px;max-width:100%;text-align:center;font:700 120px/1.4 var(--f-text);color:var(--p800);
+  background:var(--p100);border:5px dashed var(--p300);border-radius:40px;padding:20px 50px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-reel.won{background:var(--y100);border:5px solid var(--y500);color:var(--p900);animation:drWin .6s cubic-bezier(.3,1.7,.5,1)}
+@keyframes drWin{0%{transform:scale(.7)}100%{transform:none}}
+.dr-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:100%}
+.dr-sub:empty{display:none}
+.dr-chip{font:800 34px var(--f-ui);background:var(--y200);color:var(--p900);padding:6px 26px;border-radius:99px}
+.dr-btns{display:flex;gap:24px;align-items:center}
+.dr-left{font:800 28px var(--f-ui);color:var(--p500)}
+
+/* — صفحة الإعدادات (خارج المسرح؛ مقاسات حقيقية) — */
+#editor{position:fixed;inset:0;z-index:2000;overflow:auto;-webkit-overflow-scrolling:touch;background:#fbf3f8;
+  font:500 16px/1.5 var(--f-ui);color:var(--ink);user-select:text;-webkit-user-select:text;padding-bottom:40px}
+#editor[hidden]{display:none}
+body.editing #stage,body.editing #controls{visibility:hidden}
+#editor textarea,#editor select{user-select:text;-webkit-user-select:text}
+#editor input[type=text],#editor input[type=number],#editor textarea,#editor select{font:600 16px var(--f-ui);color:var(--ink);
+  width:100%;border:2px solid var(--p200);border-radius:12px;padding:8px 12px;background:#fff;outline:none}
+#editor input:focus,#editor textarea:focus,#editor select:focus{border-color:var(--p500);box-shadow:0 0 0 3px var(--p100)}
+#editor textarea{resize:vertical;line-height:1.6}
+#editor h2{font:900 19px var(--f-ui);color:var(--p800);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.ed-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 24px;
+  background:var(--p800);color:#fff;box-shadow:0 4px 18px rgba(92,37,71,.25)}
+.ed-top h1{margin:0;font:900 22px var(--f-ui);flex:1}
+.ed-saved{font:800 14px var(--f-ui);background:var(--okbg);color:var(--ok);padding:4px 12px;border-radius:99px;opacity:0;transition:opacity .3s}
+.ed-saved.on{opacity:1}
+.ed-note{max-width:1400px;margin:14px auto 0;padding:0 20px;color:var(--p700);font-weight:700;font-size:15px}
+.ed-main{max-width:1400px;margin:14px auto 0;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:980px){.ed-main{grid-template-columns:1fr}}
+.ed-col{display:flex;flex-direction:column;gap:18px}
+.ed-card{background:#fff;border:2px solid var(--p200);border-radius:20px;padding:16px 18px;box-shadow:0 6px 18px rgba(122,50,96,.07)}
+.ed-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ed-h h2{margin:0}
+.ed-hint{margin:8px 0 10px;font-size:13.5px;color:#8a6b80}
+.ed-btn{border:2px solid var(--p300);background:#fff;color:var(--p700);font:800 15px var(--f-ui);padding:8px 16px;border-radius:99px;white-space:nowrap}
+.ed-btn:hover{background:var(--p100)}
+.ed-btn.main{background:var(--p700);border-color:var(--p700);color:#fff}
+.ed-btn.main:hover{background:var(--p800)}
+.ed-top .ed-btn.main{background:var(--y300);border-color:var(--y300);color:var(--p900)}
+.ed-btn.danger{border-color:#f3b7c4;color:var(--bad)}
+.ed-btn:disabled{opacity:.45;cursor:not-allowed}
+.ed-row-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ed-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ed-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border:2px solid var(--p100);border-radius:14px;background:#fff;transition:background .2s}
+.ed-row:hover{background:#fff9fc;border-color:var(--p200)}
+.ed-row.mine{border-color:var(--y300);background:#fcfaff}
+.ed-row.off{opacity:.55;background:#f6f1f4}
+.ed-row.off .ed-title{text-decoration:line-through}
+.ed-row.dragging{opacity:.35}
+.ed-row.d-before{box-shadow:0 -4px 0 var(--p500)}
+.ed-row.d-after{box-shadow:0 4px 0 var(--p500)}
+.ed-handle{cursor:grab;color:var(--p500);font-size:22px;padding:0 4px;touch-action:none}
+.ed-num{min-width:30px;height:30px;border-radius:50%;background:var(--p100);color:var(--p800);font:900 14px var(--f-ui);display:flex;align-items:center;justify-content:center}
+.ed-type{font:800 12.5px var(--f-ui);color:var(--p700);background:var(--p100);padding:3px 10px;border-radius:99px;white-space:nowrap}
+#editor .ed-title{flex:1;min-width:120px;border-color:transparent;background:transparent;padding:6px 8px;font-weight:700}
+#editor .ed-title:hover{border-color:var(--p200);background:#fff}
+.ed-tag{font:800 12px var(--f-ui);background:var(--y200);color:var(--p800);padding:2px 9px;border-radius:99px}
+.ed-tag.off{background:var(--badbg);color:var(--bad)}
+.ed-acts{display:flex;gap:4px}
+.ed-ic{width:34px;height:34px;border-radius:10px;border:2px solid var(--p100);background:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;padding:0}
+.ed-ic:hover{background:var(--p100)}
+.ed-ic:disabled{opacity:.3;cursor:default}
+.ed-ic.del:hover{background:var(--badbg);border-color:#f3b7c4}
+.ed-ic.ok{border-color:var(--okbg)}
+.ed-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ed-mode{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 8px;border:2px solid var(--p200);border-radius:16px;cursor:pointer}
+.ed-mode input{display:none}
+.ed-mode b{font:900 16px var(--f-ui);color:var(--p800)}
+.ed-mode small{font-size:12.5px;color:#8a6b80}
+.ed-mode.on{border-color:var(--p600);background:var(--p100);box-shadow:0 0 0 3px var(--p200)}
+.ed-check{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;cursor:pointer}
+.ed-check input{width:18px;height:18px;accent-color:var(--p700)}
+.ed-count{font:900 13px var(--f-ui);background:var(--p700);color:#fff;border-radius:99px;padding:1px 10px;min-width:28px;text-align:center}
+.ed-grow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ed-assign{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;max-height:340px;overflow:auto;padding:2px}
+.ed-arow{display:flex;align-items:center;gap:8px;background:var(--p100);border-radius:12px;padding:4px 4px 4px 10px}
+.ed-arow span{flex:1;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+#editor .ed-arow select{width:auto;max-width:130px;padding:4px 6px;font-size:14px}
+.ed-modal{position:fixed;inset:0;z-index:10;background:rgba(61,38,55,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px}
+.ed-dialog{background:#fff;border-radius:22px;padding:22px 24px;width:min(760px,100%);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.ed-tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:6px}
+.ed-tpl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:right;padding:16px;border:2px solid var(--p200);border-radius:16px;background:#fff}
+.ed-tpl:hover{border-color:var(--p500);background:var(--p100)}
+.ed-tpl b{font:900 17px var(--f-ui);color:var(--p800)}
+.ed-tpl small{font:600 13px var(--f-ui);color:#8a6b80}
+.ed-form{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.ed-field{display:flex;flex-direction:column;gap:6px}
+.ed-lbl{font:800 14.5px var(--f-ui);color:var(--p800)}
+.ed-opts,.ed-tfs{display:flex;flex-direction:column;gap:6px}
+.ed-opt{display:flex;align-items:center;gap:8px}
+.ed-opt input[type=radio]{width:20px;height:20px;accent-color:var(--ok);flex:none}
+.ed-tf{display:grid;grid-template-columns:2fr 90px 1.4fr 34px;gap:6px;align-items:center}
+@media (max-width:640px){.ed-tf{grid-template-columns:1fr 90px 34px}.ed-tf input:nth-of-type(2){grid-column:1/-1}}
+.ed-img{min-height:60px;border:2px dashed var(--p200);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#8a6b80;padding:8px}
+.ed-img img{max-width:100%;max-height:220px;border-radius:10px}
+.ed-err{color:var(--bad);font-weight:800;min-height:1em}
+.ed-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ed-dialog.wide{width:min(980px,100%)}
+.ed-fs{border:2px solid var(--p100);border-radius:14px;padding:8px 12px 12px;margin:0;display:flex;flex-direction:column;gap:10px;background:#fffbfd}
+.ed-fs legend{font:900 14px var(--f-ui);color:#fff;background:var(--p600);border-radius:99px;padding:2px 6px 2px 12px;display:flex;align-items:center;gap:6px}
+.ed-fs legend .ed-ic{width:24px;height:24px;font-size:12px;border-radius:50%}
+.ed-arr{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.ed-arr > .ed-btn{align-self:flex-start}
+.ed-arow2{display:flex;align-items:center;gap:8px}
+.ed-arow2 > input,.ed-arow2 > textarea{flex:1}
+.ed-small{max-width:300px}
+.ed-foot.sticky{position:sticky;bottom:-22px;background:#fff;padding:12px 0;margin-bottom:-10px;border-top:2px solid var(--p100)}
+#editor input[type=search]{width:100%;font:600 15px var(--f-ui);border:2px solid var(--p200);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.ed-uilist{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;padding:2px 2px 2px 8px}
+.ed-ui .ed-lbl{font-size:12.5px;color:#8a6b80;font-weight:700}
+.ed-ui.chg input{border-color:var(--y500);background:var(--y100)}
 </style>
 </head>
 <body>
@@ -837,12 +981,15 @@ body.side #controls #cHome{order:6;font-size:0} body.side #cHome::before{content
   </div>
 
   <nav id="controls" aria-label="التحكم بالعرض">
+    <button id="cDraw" type="button" title="القرعة (ق)" hidden>🎲</button>
     <button id="cPrev" type="button" title="السابق (←)">← السابق</button>
     <button id="cNum" type="button" tabindex="-1"></button>
     <button id="cNext" type="button" title="التالي (→ / Space)">التالي →</button>
     <button id="cClap" type="button" title="تصفيق (ت)">👏</button>
     <button id="cFull" type="button" title="ملء الشاشة">⛶</button>
     <button id="cHome" type="button" title="العودة للبداية" aria-label="العودة للبداية">🏠</button>
+    <button id="cPen" type="button" title="تعديل نصوص هذه الشريحة" aria-label="تعديل هذه الشريحة">✏️</button>
+    <button id="cEdit" type="button" title="إعدادات العرض: الشرائح والطالبات والمجموعات" aria-label="إعدادات العرض">⚙️</button>
   </nav>
 </div>
 
@@ -1132,6 +1279,12 @@ document.title = LESSON.title;
 const $ = (s, r = document) => r.querySelector(s);
 
 /** إنشاء عنصر: h('div', {class:'x', onclick:fn}, ...children) */
+/* النصوص الثابتة (أزرار، تعليمات..) تمرّ من هنا لتُستبدل بما كتبته المعلّمة في صفحة الإعدادات */
+var UI_MAP = {}, UI_SEEN = null, CONFIG_TXT = [];
+function uiText(t) {
+  if (UI_SEEN && /[ء-ي]/.test(t) && !CONFIG_TXT.some(c => t.includes(c))) UI_SEEN.add(t);
+  return Object.prototype.hasOwnProperty.call(UI_MAP, t) ? UI_MAP[t] : t;
+}
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -1140,11 +1293,12 @@ function h(tag, attrs, ...kids) {
     else if (k === 'style') el.style.cssText = v;
     else if (k === 'html') el.innerHTML = v;
     else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'placeholder') el.setAttribute(k, uiText(String(v)));
     else el.setAttribute(k, v === true ? '' : v);
   }
   for (const c of kids.flat(Infinity)) {
     if (c == null || c === false) continue;
-    el.append(c instanceof Node ? c : String(c));
+    el.append(c instanceof Node ? c : uiText(String(c)));
   }
   return el;
 }
@@ -1596,7 +1750,7 @@ R.tree = s => [head(s),
 R.brainstorm = s => {
   const cloud = h('div', { class: 'bs-cloud rv' }, rich(s.center, 'div', 'bs-center'));
   const count = h('div', { class: 'bs-count' });
-  const sugg = [...s.suggestions];
+  const sugg = [...(s.suggestions || [])];
   const words = () => cloud.querySelectorAll('.bubble').length;
   const drawCount = () => { count.textContent = `💡 عددُ الأفكارِ: ${ar(words())}`; };
 
@@ -1640,7 +1794,7 @@ R.brainstorm = s => {
           h('button', { type: 'button', class: 'btn', onclick: () => { add(input.value); input.value = ''; input.focus(); } }, '➕')),
         h('div', { class: 'rv' }, count),
         h('div', { class: 'rv' }, timer.el),
-        h('button', { type: 'button', class: 'btn soft rv', onclick: () => { for (let i = 0; i < 3 && sugg.length; i++) add(sugg.shift()); } }, '✨ أفكارٌ مقترحة')),
+        sugg.length ? h('button', { type: 'button', class: 'btn soft rv', onclick: () => { for (let i = 0; i < 3 && sugg.length; i++) add(sugg.shift()); } }, '✨ أفكارٌ مقترحة') : null),
       cloud)];
 };
 
@@ -2183,7 +2337,8 @@ R.aiIntro = s => {
   const sync = () => {
     const on = !au.paused || (au2 && !au2.paused);
     wrap.classList.toggle('playing', on);
-    play.textContent = !au.paused ? '⏸ إيقافٌ مؤقّت' : au.currentTime > 0 && !au.ended ? '▶ أكملي الاستماع' : au.ended ? '🔁 أعيدي الاستماع' : '▶ استمعي للمساعدةِ الذّكيّةِ';
+    const L = ['⏸ إيقافٌ مؤقّت', '▶ أكملي الاستماع', '🔁 أعيدي الاستماع', '▶ استمعي للمساعدةِ الذّكيّةِ'].map(uiText);
+    play.textContent = !au.paused ? L[0] : au.currentTime > 0 && !au.ended ? L[1] : au.ended ? L[2] : L[3];
   };
   ['play', 'pause', 'ended'].forEach(ev => { au.addEventListener(ev, sync); au2?.addEventListener(ev, sync); });
   au.addEventListener('ended', () => { lines.forEach(li => li.classList.remove('wait')); sfx.pop(); });
@@ -2213,11 +2368,24 @@ R.aiIntro = s => {
   return [head(s), wrap];
 };
 
+/* شرائح المعلّمة المضافة من صفحة الإعدادات */
+R.text = s => {
+  const n = (s.body || []).length, fs = n <= 3 ? 50 : n <= 5 ? 44 : n <= 7 ? 38 : 32;
+  return [head(s),
+    h('div', { class: 'tx card rv' },
+      s.emoji ? h('div', { class: 'tx-emoji' }, s.emoji) : null,
+      h('ul', { class: 'tx-list', style: `--fs:${fs}px` }, (s.body || []).map(l => rich(l, 'li', 'rv'))))];
+};
+R.image = s => [head(s),
+  h('figure', { class: 'im rv' },
+    h('div', { class: 'im-box' }, s.image ? h('img', { src: s.image, alt: plain(s.title) }) : null),
+    s.caption ? rich(s.caption, 'figcaption') : null)];
+
 /* =====================================================================
    بناء الشرائح والتنقل
    ===================================================================== */
 const slidesBox = $('#slides');
-const slideEls = SLIDES.map((s, i) => { const el = h('section', { class: 'slide', 'data-i': i }); slidesBox.append(el); return el; });
+let slideEls = [];
 let cur = 0;
 
 function buildSlide(i) {
@@ -2268,12 +2436,573 @@ const go = i => { if (i >= 0 && i < SLIDES.length && i !== cur) show(i, i > cur 
 const next = () => go(cur + 1);
 const prev = () => go(cur - 1);
 
+/* =====================================================================
+   ⚙️ صفحة الإعدادات: ترتيب الشرائح وحذفها وإضافتها + المعلّمة والطالبات والمجموعات والقرعة
+   كلّ تعديل يُحفظ تلقائيًّا في المتصفّح (localStorage)، فيبقى بعد تحديث الصفحة
+   ===================================================================== */
+const DEFAULT_SLIDES = SLIDES.map((s, i) => ({ ...s, _id: 'b' + i }));
+const DEFAULT_TEACHER = ((SLIDES.find(s => s.meta) || {}).meta || '').split(/المعلّمة:\s*/)[1] || '';
+const DEFAULT_GROUPS = ((SLIDES.find(s => s.type === 'groups') || {}).groups || ['🌼 المجموعة الأولى', '🌹 المجموعة الثانية', '💜 المجموعة الثالثة', '🌷 المجموعة الرابعة']).slice();
+const CFG_KEY = 'lessonCfg:' + LESSON.title;
+const DEF_MSG = { ok: LESSON.correctMsg, bad: LESSON.wrongMsg };
+const blankCfg = () => ({ v: 1, order: null, hidden: [], titles: {}, custom: {}, edits: {}, ui: {}, teacher: '',
+  mode: 'none', noRepeat: true, students: [], groups: DEFAULT_GROUPS.slice(), assign: {} });
+let cfg = loadCfg(), UI_LIST = [];
+
+function loadCfg() {
+  try { const c = JSON.parse(localStorage.getItem(CFG_KEY)); if (c && c.v === 1) return { ...blankCfg(), ...c }; } catch (e) {}
+  return blankCfg();
+}
+function saveCfg() {
+  try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); flashSaved(); return true; }
+  catch (e) { toast('⚠️ لم يتمّ الحفظ: مساحةُ المتصفّحِ ممتلئةٌ — استخدمي صورًا أقلّ أو أصغر'); return false; }
+}
+const escHtml = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const plain = t => String(t ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+function allSlides() {
+  const m = new Map(DEFAULT_SLIDES.map(s => [s._id, cfg.edits[s._id] ? { ...cfg.edits[s._id], _id: s._id } : s]));
+  for (const [id, s] of Object.entries(cfg.custom)) m.set(id, { ...s, _id: id });
+  return m;
+}
+function slideOrder(m = allSlides()) {
+  const ord = (cfg.order || []).filter(id => m.has(id));
+  [...m.keys()].forEach((id, k) => { if (!ord.includes(id)) ord.splice(Math.min(k, ord.length), 0, id); });
+  return ord;
+}
+function effectiveSlides() {
+  const m = allSlides(), names = cfg.groups.map(g => g.trim()).filter(Boolean);
+  return slideOrder(m).filter(id => !cfg.hidden.includes(id)).map(id => {
+    const s = { ...m.get(id) };
+    if (cfg.titles[id] != null) s.title = cfg.titles[id];
+    if (s.type === 'groups' && names.length) s.groups = names;
+    if (s.meta && cfg.teacher) s.meta = s.meta.replace(/(المعلّمة:\s*).+$/, '$1' + cfg.teacher);
+    return s;
+  });
+}
+function mountSlides(at) {
+  slideEls.forEach(el => el.querySelectorAll('audio').forEach(a => a.pause()));
+  slidesBox.replaceChildren();
+  slideEls = SLIDES.map((s, i) => { const el = h('section', { class: 'slide', 'data-i': i }); slidesBox.append(el); return el; });
+  const txt = new Set(), walk = o => { if (typeof o === 'string') { const p = plain(o).replace(/[*{}]/g, ''); [o, p].forEach(x => x.length >= 4 && txt.add(x)); }
+    else if (o && typeof o === 'object') Object.values(o).forEach(walk); };
+  walk(SLIDES); walk(DEFAULT_SLIDES);
+  CONFIG_TXT = [...txt]; UI_SEEN = new Set();
+  SLIDES.forEach((_, i) => buildSlide(i));
+  UI_LIST = [...UI_SEEN]; UI_SEEN = null;
+  cur = Math.min(Math.max(at, 0), SLIDES.length - 1);
+  show(cur, 1);
+}
+function applyCfg(keepId) {
+  UI_MAP = cfg.ui || {};
+  LESSON.correctMsg = UI_MAP[DEF_MSG.ok] ?? DEF_MSG.ok; LESSON.wrongMsg = UI_MAP[DEF_MSG.bad] ?? DEF_MSG.bad;
+  const list = effectiveSlides();
+  if (!list.length) list.push(DEFAULT_SLIDES[0]);
+  SLIDES.splice(0, SLIDES.length, ...list);
+  const k = keepId ? SLIDES.findIndex(s => s._id === keepId) : -1;
+  mountSlides(k >= 0 ? k : cur);
+  $('#cDraw').hidden = cfg.mode === 'none';
+}
+
+/* ───────────── القرعة ───────────── */
+const members = g => cfg.students.filter(n => cfg.assign[n] === g);
+const drawn = { s: [], g: [] };
+const drawBox = h('div', { id: 'draw', onclick: e => { if (e.target === drawBox) closeDraw(); } });
+$('#stage').append(drawBox);
+let spinning = false;
+function closeDraw() { drawBox.classList.remove('on'); spinning = false; }
+function openDraw() {
+  const byGroup = cfg.mode === 'groups';
+  const pool = byGroup ? cfg.groups.map((g, i) => ({ name: g.trim(), i })).filter(x => x.name)
+                       : cfg.students.map(n => ({ name: n }));
+  if (!pool.length) { toast(byGroup ? 'أضيفي المجموعاتِ من ⚙️ الإعدادات' : 'أضيفي أسماءَ الطالباتِ من ⚙️ الإعدادات 👩‍🎓'); return; }
+  const used = byGroup ? drawn.g : drawn.s;
+  const reel = h('div', { class: 'dr-reel' }, '؟');
+  const sub = h('div', { class: 'dr-sub' });
+  const left = h('div', { class: 'dr-left' });
+  const avail = () => cfg.noRepeat ? pool.filter(p => !used.includes(p.name)) : pool;
+  const info = () => { left.textContent = cfg.noRepeat ? `تبقّى ${ar(avail().length)} من ${ar(pool.length)}` : `العدد: ${ar(pool.length)}`; };
+  const spin = () => {
+    if (spinning) return;
+    let list = avail();
+    if (!list.length) { used.length = 0; list = avail(); toast('🔁 انتهت القائمةُ.. بدأنا من جديد'); }
+    const pick = list[Math.floor(Math.random() * list.length)];
+    spinning = true; sub.replaceChildren(); reel.classList.remove('won');
+    let k = 0; const steps = 22;
+    const tick = () => {
+      if (!spinning) return;
+      if (k++ < steps) {
+        reel.textContent = pool[Math.floor(Math.random() * pool.length)].name; sfx.tick();
+        setTimeout(tick, 45 + k * k * .55);
+        return;
+      }
+      spinning = false; reel.textContent = pick.name; reel.classList.add('won');
+      if (cfg.noRepeat) used.push(pick.name);
+      if (byGroup) { const m = members(pick.i); sub.replaceChildren(...m.map(n => h('span', { class: 'dr-chip' }, n))); }
+      info(); celebrate(reel, 90);
+    };
+    tick();
+  };
+  info();
+  drawBox.replaceChildren(h('div', { class: 'dr-card' },
+    h('button', { type: 'button', class: 'icon-btn dr-x', title: 'إغلاق', onclick: closeDraw }, '✕'),
+    h('div', { class: 'dr-title' }, byGroup ? '🎲 قرعةُ المجموعات' : '🎲 قرعةُ الطّالبات'),
+    reel, sub,
+    h('div', { class: 'dr-btns' },
+      h('button', { type: 'button', class: 'btn big', onclick: spin }, '🎲 اسحبي'),
+      cfg.noRepeat ? h('button', { type: 'button', class: 'btn soft', onclick: () => { used.length = 0; info(); reel.textContent = '؟'; reel.classList.remove('won'); sub.replaceChildren(); } }, '↺ من جديد') : null),
+    left));
+  drawBox.classList.add('on');
+  setTimeout(spin, 350);
+}
+
+/* ───────────── صفحة الإعدادات ───────────── */
+const TYPE_NAMES = { cover: '📢 عنوان', rules: '📜 قوانين', memories: '🎞️ مراجعة', aiIntro: '🤖 تهيئة', goals: '🎯 أهداف',
+  flip: '🃏 بطاقات', tree: '🌳 خريطة', mcq: '❓ اختيار', challenge: '⏱️ تحدٍّ', tf: '✅ صح/خطأ', table: '📋 جدول',
+  brainstorm: '🧠 عصف ذهني', choose: '🎤 أداء', groups: '👥 مجموعات', homeland: '🇸🇦 ربط', rubric: '⭐ تقييم',
+  exit: '🪞 تقييم ذاتي', closing: '🎉 ختام', whois: '🕵️ مَن هو؟', text: '📝 نصّ', image: '🖼️ صورة' };
+
+const TPL = {
+  text: { name: '📝 نصٌّ ونقاط', desc: 'عنوانٌ ونقاطٌ تظهر بالتّتابع', base: { type: 'text', anim: 'fade', strategy: '📝 نتعلّم' },
+    fields: [['title', 'العنوان', 'text', 1], ['emoji', 'رمزٌ تعبيريّ (اختياري)', 'text'], ['body', 'المحتوى — كلّ سطرٍ نقطة', 'lines', 1]] },
+  image: { name: '🖼️ صورة', desc: 'صورةٌ من جهازكِ مع وصف', base: { type: 'image', anim: 'zoom' },
+    fields: [['title', 'العنوان', 'text', 1], ['image', 'الصورة', 'image', 1], ['caption', 'وصفٌ تحت الصّورة (اختياري)', 'text']] },
+  mcq: { name: '❓ اختيارٌ من متعدّد', desc: 'سؤالٌ وخياراتٌ مع تصحيحٍ فوريّ', base: { type: 'mcq', anim: 'zoom', strategy: '❓ سؤال' },
+    fields: [['title', 'العنوان', 'text', 1], ['question', 'السؤال', 'area', 1], ['options', 'الخيارات — حدّدي الإجابةَ الصّحيحة', 'options', 1], ['explain', 'تعليقٌ بعد الإجابةِ الصّحيحة (اختياري)', 'text']] },
+  tf: { name: '✅ صح أم خطأ', desc: 'عباراتٌ تحكم عليها الطّالبات', base: { type: 'tf', anim: 'fade', strategy: '✅ صح أم خطأ؟' },
+    fields: [['title', 'العنوان', 'text', 1], ['items', 'العبارات', 'tfitems', 1]] },
+  brainstorm: { name: '💭 سؤالٌ مفتوح', desc: 'عصفٌ ذهنيّ مع مؤقّتٍ وإجابات الطّالبات', base: { type: 'brainstorm', anim: 'zoom', strategy: '🧠 عصفٌ ذهنيّ' },
+    fields: [['title', 'العنوان', 'text', 1], ['question', 'السؤال', 'area', 1], ['center', 'كلمةٌ في المنتصف', 'text'], ['seconds', 'الوقت بالدّقائق', 'number'], ['suggestions', 'أفكارٌ مقترحة — كلّ سطرٍ فكرة (اختياري)', 'lines']] },
+  cover: { name: '📢 شريحةُ عنوان', desc: 'عنوانٌ كبيرٌ وسطرٌ تحته', base: { type: 'cover', anim: 'zoom' },
+    fields: [['pill', 'شارةٌ صغيرةٌ فوق العنوان', 'text'], ['title', 'العنوان الكبير', 'area', 1], ['subtitle', 'سطرٌ تحت العنوان', 'text']] },
+};
+const OPT_ICONS = ['🌸', '🌼', '🌷', '💜'];
+
+function toSlide(tpl, v) {
+  const t = TPL[tpl], e = x => escHtml(String(x || '').trim()), area = x => e(x).replace(/\n+/g, '<br>');
+  const lines = x => String(x || '').split('\n').map(l => l.trim()).filter(Boolean).map(escHtml);
+  const s = { ...t.base, _tpl: tpl, _raw: v, title: area(v.title) };
+  if (tpl === 'text') { s.emoji = e(v.emoji); s.body = lines(v.body); }
+  if (tpl === 'image') { s.image = v.image; s.caption = e(v.caption); }
+  if (tpl === 'mcq') {
+    const opts = v.options.map((o, i) => ({ ...o, i })).filter(o => o.text.trim());
+    s.question = area(v.question); s.options = opts.map((o, k) => ({ icon: OPT_ICONS[k], text: e(o.text) }));
+    s.correct = Math.max(0, opts.findIndex(o => o.i === v.correct)); s.explain = e(v.explain);
+  }
+  if (tpl === 'tf') s.items = v.items.filter(it => it.text.trim()).map(it => ({ text: e(it.text), answer: it.answer,
+    explain: (it.answer ? 'صحيح ✔ ' : 'خطأ ✖ ') + e(it.explain) }));
+  if (tpl === 'brainstorm') { s.question = area(v.question); s.center = e(v.center) || plain(s.title);
+    s.seconds = Math.round((+v.seconds || 2) * 60); s.suggestions = lines(v.suggestions); }
+  if (tpl === 'cover') { s.pill = String(v.pill || '').trim(); s.subtitle = e(v.subtitle); }
+  return s;
+}
+function missing(tpl, v) {
+  for (const [k, label, kind, req] of TPL[tpl].fields) {
+    if (!req) continue;
+    if (kind === 'options' && v.options.filter(o => o.text.trim()).length < 2) return 'اكتبي خيارين على الأقلّ';
+    if (kind === 'options' && !String(v.options[v.correct]?.text || '').trim()) return 'حدّدي الإجابةَ الصّحيحة';
+    if (kind === 'tfitems' && !v.items.some(it => it.text.trim())) return 'اكتبي عبارةً واحدةً على الأقلّ';
+    if (!['options', 'tfitems'].includes(kind) && !String(v[k] || '').trim()) return 'أكملي: ' + label;
+  }
+  return '';
+}
+function shrinkImage(file) {
+  return new Promise((ok, bad) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1500 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); bad(); };
+    img.src = url;
+  });
+}
+
+const editor = h('div', { id: 'editor', hidden: true, dir: 'rtl' });
+document.body.append(editor);
+let edReturnId = null, savedT;
+function flashSaved() {
+  const el = $('.ed-saved', editor); if (!el) return;
+  el.classList.add('on'); clearTimeout(savedT); savedT = setTimeout(() => el.classList.remove('on'), 1600);
+}
+function openEditor() {
+  closeDraw();
+  slideEls.forEach(el => el.querySelectorAll('audio').forEach(a => a.pause()));
+  edReturnId = SLIDES[cur] && SLIDES[cur]._id;
+  renderEditor();
+  editor.hidden = false; editor.scrollTop = 0;
+  document.body.classList.add('editing');
+}
+function closeEditor(goId) {
+  if ($('.ed-modal', editor)) return closeForm();
+  editor.hidden = true; document.body.classList.remove('editing');
+  applyCfg(goId || edReturnId);
+}
+function closeForm() { $('.ed-modal', editor)?.remove(); }
+
+function renderEditor() {
+  editor.replaceChildren(
+    h('header', { class: 'ed-top' },
+      h('h1', {}, '⚙️ إعداداتُ العرض'),
+      h('span', { class: 'ed-saved' }, '✓ تمّ الحفظ'),
+      h('button', { type: 'button', class: 'ed-btn main', onclick: () => closeEditor() }, '✓ العودةُ للعرض')),
+    h('p', { class: 'ed-note' }, '💾 كلُّ تعديلٍ يُحفظ تلقائيًّا في هذا المتصفّح ويبقى بعد تحديث الصّفحة. لنقل الإعدادات إلى جهازٍ آخر استخدمي «النّسخة الاحتياطيّة» في الأسفل.'),
+    h('div', { class: 'ed-main' },
+      h('section', { class: 'ed-card ed-slides' }, slidesPanel()),
+      h('div', { class: 'ed-col' },
+        h('section', { class: 'ed-card' }, modePanel()),
+        h('section', { class: 'ed-card' }, teacherPanel()),
+        h('section', { class: 'ed-card' }, studentsPanel()),
+        h('section', { class: 'ed-card ed-groups' }, groupsPanel()),
+        h('section', { class: 'ed-card' }, uiPanel()),
+        h('section', { class: 'ed-card' }, backupPanel()))));
+}
+const refresh = sel => { const box = $(sel, editor); if (!box) return; box.replaceChildren(...(sel === '.ed-slides' ? slidesPanel() : groupsPanel()).flat()); };
+
+/* — الشرائح — */
+let dragId = null;
+function moveTo(id, targetId, after) {
+  const ord = slideOrder(); ord.splice(ord.indexOf(id), 1);
+  ord.splice(ord.indexOf(targetId) + (after ? 1 : 0), 0, id);
+  cfg.order = ord; saveCfg(); refresh('.ed-slides');
+}
+function slidesPanel() {
+  const m = allSlides(), ord = slideOrder(m);
+  let n = 0;
+  const rows = ord.map((id, k) => {
+    const s = m.get(id), hidden = cfg.hidden.includes(id), custom = id[0] === 'c';
+    const base = s.title, edited = !!cfg.edits[id];
+    const title = h('input', { class: 'ed-title', type: 'text', value: plain(cfg.titles[id] ?? s.title), title: 'اكتبي لتغيير عنوان الشّريحة',
+      onchange: e => {
+        const v = e.target.value.trim();
+        if (!v || v === plain(base)) delete cfg.titles[id]; else cfg.titles[id] = escHtml(v);
+        if (!v) e.target.value = plain(base);
+        saveCfg();
+      } });
+    const move = d => { const o = slideOrder(); const j = o.indexOf(id), t = j + d; if (t < 0 || t >= o.length) return;
+      [o[j], o[t]] = [o[t], o[j]]; cfg.order = o; saveCfg(); refresh('.ed-slides'); };
+    const handle = h('span', { class: 'ed-handle', title: 'اسحبي لتغيير المكان', onpointerdown: () => { row.draggable = true; } }, '⠿');
+    const row = h('li', { class: 'ed-row' + (hidden ? ' off' : '') + (custom ? ' mine' : ''),
+      ondragstart: e => { dragId = id; row.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); },
+      ondragend: () => { row.draggable = false; row.classList.remove('dragging'); dragId = null; },
+      ondragover: e => { if (!dragId || dragId === id) return; e.preventDefault();
+        const r = row.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+        row.classList.toggle('d-before', !after); row.classList.toggle('d-after', after); },
+      ondragleave: () => row.classList.remove('d-before', 'd-after'),
+      ondrop: e => { e.preventDefault(); const after = row.classList.contains('d-after'); row.classList.remove('d-before', 'd-after');
+        if (dragId && dragId !== id) moveTo(dragId, id, after); } },
+      handle,
+      h('span', { class: 'ed-num' }, hidden ? '—' : ar(++n)),
+      h('span', { class: 'ed-type' }, TYPE_NAMES[s.type] || s.type),
+      title,
+      custom ? h('span', { class: 'ed-tag' }, 'مُضافة') : edited ? h('span', { class: 'ed-tag' }, 'معدّلة') : null,
+      hidden ? h('span', { class: 'ed-tag off' }, 'محذوفة') : null,
+      h('span', { class: 'ed-acts' },
+        h('button', { type: 'button', class: 'ed-ic', title: 'تحريك للأعلى', disabled: k === 0, onclick: () => move(-1) }, '▲'),
+        h('button', { type: 'button', class: 'ed-ic', title: 'تحريك للأسفل', disabled: k === ord.length - 1, onclick: () => move(1) }, '▼'),
+        hidden ? null : h('button', { type: 'button', class: 'ed-ic', title: 'عرض هذه الشّريحة', onclick: () => closeEditor(id) }, '👁️'),
+        h('button', { type: 'button', class: 'ed-ic', title: 'تعديل كلّ نصوص الشّريحة', onclick: () => custom ? openForm(s._tpl, id) : openSlideForm(id) }, '✏️'),
+        hidden
+          ? h('button', { type: 'button', class: 'ed-ic ok', title: 'إرجاع الشّريحة للعرض', onclick: () => { cfg.hidden = cfg.hidden.filter(x => x !== id); saveCfg(); refresh('.ed-slides'); } }, '↩️')
+          : h('button', { type: 'button', class: 'ed-ic del', title: custom ? 'حذف' : 'حذف من العرض (يمكن إرجاعها)', onclick: () => {
+              if (ord.length - cfg.hidden.length <= 1) return toast('لا بدّ من شريحةٍ واحدةٍ على الأقلّ');
+              if (custom) { if (!confirm('حذف هذه الشّريحة المُضافة نهائيًّا؟')) return; delete cfg.custom[id]; cfg.order = slideOrder().filter(x => x !== id); delete cfg.titles[id]; }
+              else cfg.hidden.push(id);
+              saveCfg(); refresh('.ed-slides');
+            } }, '🗑️')));
+    return row;
+  });
+  return [
+    h('div', { class: 'ed-h' }, h('h2', {}, '🗂️ الشّرائح'),
+      h('button', { type: 'button', class: 'ed-btn main', onclick: () => openForm() }, '➕ إضافة شريحة')),
+    h('p', { class: 'ed-hint' }, 'غيّري التّرتيبَ بالسّحب من ⠿ أو بالأسهم ▲▼ • ✏️ لتعديل كلّ نصوص الشّريحة • 🗑️ يحذف الشّريحة من العرض و↩️ يُرجعها'),
+    h('ol', { class: 'ed-list' }, rows)];
+}
+
+/* — نموذج إضافة/تعديل شريحة — */
+function openForm(tpl, editId) {
+  closeForm();
+  const modal = h('div', { class: 'ed-modal', onclick: e => { if (e.target === modal) closeForm(); } });
+  const box = h('div', { class: 'ed-dialog' });
+  modal.append(box); editor.append(modal);
+  if (!tpl) {
+    box.append(h('h2', {}, '➕ اختاري نوعَ الشّريحة'),
+      h('div', { class: 'ed-tpls' }, Object.entries(TPL).map(([k, t]) =>
+        h('button', { type: 'button', class: 'ed-tpl', onclick: () => openForm(k) }, h('b', {}, t.name), h('small', {}, t.desc)))),
+      h('div', { class: 'ed-foot' }, h('button', { type: 'button', class: 'ed-btn', onclick: closeForm }, 'إلغاء')));
+    return;
+  }
+  const t = TPL[tpl], old = editId ? cfg.custom[editId] : null;
+  const v = old ? JSON.parse(JSON.stringify(old._raw)) : { seconds: 2, correct: 0, options: OPT_ICONS.map(() => ({ text: '' })),
+    items: [{ text: '', answer: true, explain: '' }, { text: '', answer: false, explain: '' }] };
+  const fields = t.fields.map(([k, label, kind]) => {
+    const wrap = h('label', { class: 'ed-field' }, h('span', { class: 'ed-lbl' }, label));
+    const bind = el => { el.addEventListener('input', () => { v[k] = el.value; }); return el; };
+    if (kind === 'text') wrap.append(bind(h('input', { type: 'text', value: v[k] || '' })));
+    if (kind === 'number') wrap.append(bind(h('input', { type: 'number', min: 0.5, step: 0.5, value: v[k] ?? 2 })));
+    if (kind === 'area' || kind === 'lines') { const ta = bind(h('textarea', { rows: kind === 'lines' ? 5 : 2 })); ta.value = v[k] || ''; wrap.append(ta); }
+    if (kind === 'image') {
+      const prev = h('div', { class: 'ed-img' }, v.image ? h('img', { src: v.image, alt: '' }) : 'لم تُختر صورةٌ بعد');
+      const inp = h('input', { type: 'file', accept: 'image/*', onchange: async e => {
+        const f = e.target.files[0]; if (!f) return;
+        try { v.image = await shrinkImage(f); prev.replaceChildren(h('img', { src: v.image, alt: '' })); }
+        catch (er) { toast('تعذّرت قراءةُ الصّورة'); }
+      } });
+      wrap.append(inp, prev);
+    }
+    if (kind === 'options') {
+      const name = 'ok' + Date.now();
+      wrap.append(h('div', { class: 'ed-opts' }, v.options.map((o, i) => h('div', { class: 'ed-opt' },
+        h('input', { type: 'radio', name, checked: v.correct === i, title: 'الإجابة الصّحيحة', onchange: () => { v.correct = i; } }),
+        h('span', {}, OPT_ICONS[i]),
+        h('input', { type: 'text', value: o.text, placeholder: 'الخيار ' + ar(i + 1), oninput: e => { o.text = e.target.value; } })))));
+    }
+    if (kind === 'tfitems') {
+      const list = h('div', { class: 'ed-tfs' });
+      const draw = () => list.replaceChildren(...v.items.map((it, i) => h('div', { class: 'ed-tf' },
+        h('input', { type: 'text', value: it.text, placeholder: 'العبارة ' + ar(i + 1), oninput: e => { it.text = e.target.value; } }),
+        h('select', { onchange: e => { it.answer = e.target.value === '1'; } },
+          h('option', { value: '1', selected: it.answer }, '✔ صح'), h('option', { value: '0', selected: !it.answer }, '✖ خطأ')),
+        h('input', { type: 'text', value: it.explain, placeholder: 'توضيحٌ (اختياري)', oninput: e => { it.explain = e.target.value; } }),
+        h('button', { type: 'button', class: 'ed-ic del', title: 'حذف', onclick: () => { v.items.splice(i, 1); draw(); } }, '✕'))),
+        h('button', { type: 'button', class: 'ed-btn', onclick: () => { v.items.push({ text: '', answer: true, explain: '' }); draw(); } }, '➕ عبارة'));
+      draw(); wrap.append(list);
+    }
+    return wrap;
+  });
+  const ord = slideOrder(), m = allSlides();
+  const curId = editId ? ord[ord.indexOf(editId) - 1] || '' : (SLIDES[cur] && SLIDES[cur]._id) || ord[ord.length - 1];
+  const pos = h('select', {},
+    h('option', { value: '' }, '⬆️ في البداية'),
+    ord.filter(id => id !== editId).map(id => h('option', { value: id, selected: id === curId },
+      'بعد: ' + plain(cfg.titles[id] ?? m.get(id).title) + (cfg.hidden.includes(id) ? ' (محذوفة)' : ''))));
+  const err = h('div', { class: 'ed-err' });
+  box.append(h('h2', {}, (editId ? '✏️ تعديل: ' : '➕ ') + t.name),
+    h('div', { class: 'ed-form' }, fields, h('label', { class: 'ed-field' }, h('span', { class: 'ed-lbl' }, '📍 مكانُ الشّريحة'), pos)),
+    h('p', { class: 'ed-hint' }, 'لتظليل كلمةٍ ضعيها بين نجمتين: *هكذا*'),
+    err,
+    h('div', { class: 'ed-foot' },
+      h('button', { type: 'button', class: 'ed-btn main', onclick: () => {
+        const miss = missing(tpl, v); if (miss) { err.textContent = '⚠️ ' + miss; return; }
+        const id = editId || 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const backup = JSON.stringify(cfg);
+        cfg.custom[id] = toSlide(tpl, v);
+        const o = slideOrder().filter(x => x !== id);
+        o.splice(pos.value ? o.indexOf(pos.value) + 1 : 0, 0, id);
+        cfg.order = o; delete cfg.titles[id];
+        if (!saveCfg()) { cfg = JSON.parse(backup); return; }
+        closeForm(); refresh('.ed-slides');
+        $(`.ed-list li:nth-child(${o.indexOf(id) + 1})`, editor)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      } }, editId ? '💾 حفظ التّعديل' : '➕ إضافة'),
+      editId ? null : h('button', { type: 'button', class: 'ed-btn', onclick: () => openForm() }, '→ نوعٌ آخر'),
+      h('button', { type: 'button', class: 'ed-btn', onclick: closeForm }, 'إلغاء')));
+  $('input,textarea', box)?.focus();
+}
+
+
+/* — تعديل كلّ نصوص أيّ شريحة (نموذجٌ يُبنى تلقائيًّا من إعدادات الشّريحة) — */
+const LABELS = { title: 'العنوان', strategy: 'شارةُ الاستراتيجيّة', pill: 'الشّارةُ الصّغيرة', greeting: 'التّحيّة', subtitle: 'السّطرُ تحت العنوان',
+  meta: 'سطرُ المعلّمة', startBtn: 'زرُّ البدء', intro: 'التّعليمات', rules: 'القوانين', icon: 'الرّمز', text: 'النّصّ', pledgeBtn: 'زرُّ التّعهّد',
+  peek: 'الشّخصيّةُ الصّغيرة', say: 'كلامُ الشّخصيّةِ الصّغيرة', frames: 'الإطارات', q: 'السّؤال', a: 'الإجابة', quiz: 'سؤالُ اختيار', word: 'الكلمة',
+  choices: 'الاختيارات', correct: 'رقمُ الإجابةِ الصّحيحة (١ = الأولى)', nextBtn: 'زرُّ التّالي', lines: 'أسطرُ النّصّ', answer: 'الإجابة', note: 'ملاحظة',
+  goals: 'الأهداف', cards: 'البطاقات', front: 'الوجهُ الأماميّ', back: 'الوجهُ الخلفيّ', backIcon: 'رمزُ الوجهِ الخلفيّ', root: 'الفكرةُ الرّئيسة',
+  branches: 'الفروع', body: 'المحتوى', examples: 'الأمثلة', question: 'السّؤال', options: 'الخيارات', explain: 'التّوضيحُ بعد الإجابة',
+  description: 'الوصف', seconds: 'الوقت (بالثّواني)', categories: 'التّصنيفات', label: 'التّسمية', words: 'الكلمات', w: 'الكلمة',
+  c: 'رقمُ التّصنيفِ الصّحيح (١ = الأوّل)', items: 'العبارات', heads: 'عناوينُ الأعمدة', rows: 'الصّفوف', conclBtn: 'زرُّ الاستنتاج',
+  conclusion: 'الاستنتاج', full: 'النّصُّ الكامل', task: 'المهمّة', steps: 'الخطوات', roles: 'الأدوار', groups: 'المجموعات',
+  center: 'الكلمةُ في المنتصف', suggestions: 'أفكارٌ مقترحة', quote: 'العبارةُ المميّزة', source: 'المصدر', place: 'العنوانُ الصّغير',
+  chip: 'الملاحظة', finalBtn: 'زرُّ الخلاصة', final: 'الخلاصة', criteria: 'المعايير', l: 'النّصّ', e: 'الرّمز', emoji: 'الرّمز',
+  message: 'الرّسالة', homeworkTitle: 'عنوانُ الواجب', homework: 'الواجب', clapBtn: 'زرُّ التّصفيق', caption: 'الوصف' };
+const SKIP_KEYS = new Set(['type', 'anim', 'at', 'who', 'audio', 'revealAudio', 'zoom', 'cols', 'fs', 'floaties', 'image', 'weights']);
+const ONE_BASED = new Set(['correct', 'c']);
+const lbl = t => { const sp = h('span', { class: 'ed-lbl' }); sp.textContent = t; return sp; };
+function textField(obj, key, label) {
+  const orig = obj[key], br = /<br/i.test(orig), shown = orig.replace(/<br\s*\/?>/gi, '\n');
+  const long = br || shown.length > 45;
+  const el = long ? h('textarea', { rows: Math.min(6, Math.max(2, Math.ceil(shown.length / 55) + (shown.match(/\n/g) || []).length)) }) : h('input', { type: 'text' });
+  el.value = shown;
+  el.addEventListener('input', () => { obj[key] = br ? el.value.replace(/\n/g, '<br>') : el.value.replace(/\n+/g, ' '); });
+  return label == null ? el : h('label', { class: 'ed-field' }, lbl(label), el);
+}
+function editNode(obj, key, label) {
+  const v = obj[key];
+  if (typeof v === 'string') return textField(obj, key, label);
+  if (typeof v === 'number') {
+    if (!ONE_BASED.has(key) && key !== 'seconds') return null;
+    const one = ONE_BASED.has(key);
+    const n = h('input', { type: 'number', min: one ? 1 : 5, step: one ? 1 : 5, value: one ? v + 1 : v,
+      oninput: () => { obj[key] = one ? Math.max(0, (parseInt(n.value, 10) || 1) - 1) : Math.max(5, parseInt(n.value, 10) || 60); } });
+    return h('label', { class: 'ed-field ed-small' }, lbl(label), n);
+  }
+  if (typeof v === 'boolean') {
+    if (key !== 'answer') return null;
+    return h('label', { class: 'ed-field ed-small' }, lbl('الإجابة'),
+      h('select', { onchange: e => { obj[key] = e.target.value === '1'; } },
+        h('option', { value: '1', selected: v }, '✔ صح'), h('option', { value: '0', selected: !v }, '✖ خطأ')));
+  }
+  if (Array.isArray(v)) return arrayField(obj, key, label);
+  if (v && typeof v === 'object') { const f = objFields(v); return f.length ? h('fieldset', { class: 'ed-fs' }, h('legend', {}, label), f) : null; }
+  return null;
+}
+function objFields(o) {
+  const rank = k => k === 'title' ? -2 : k === 'strategy' ? -1 : k === 'peek' ? 99 : 0;
+  return Object.keys(o).filter(k => !SKIP_KEYS.has(k) && k[0] !== '_' && !(k === 'groups' && o.type === 'groups'))
+    .sort((a, b) => rank(a) - rank(b))
+    .map(k => editNode(o, k, LABELS[k] || k)).filter(Boolean);
+}
+function arrayField(obj, key, label) {
+  const arr = obj[key], box = h('div', { class: 'ed-arr' });
+  const draw = () => box.replaceChildren(lbl(label),
+    ...arr.map((item, i) => {
+      const del = h('button', { type: 'button', class: 'ed-ic del', title: 'حذف', onclick: () => { arr.splice(i, 1); draw(); } }, '✕');
+      if (typeof item === 'string') return h('div', { class: 'ed-arow2' }, h('span', { class: 'ed-num' }, ar(i + 1)), textField(arr, i, null), del);
+      const inner = Array.isArray(item) ? arrayField(arr, i, '') : objFields(item);
+      return h('fieldset', { class: 'ed-fs' }, h('legend', {}, ar(i + 1), del), inner);
+    }),
+    h('button', { type: 'button', class: 'ed-btn', onclick: () => {
+      const last = arr[arr.length - 1];
+      arr.push(last === undefined || typeof last === 'string' ? '' : JSON.parse(JSON.stringify(last))); draw();
+    } }, '➕ إضافة'));
+  draw(); return box;
+}
+function openSlideForm(id) {
+  closeForm();
+  const w = JSON.parse(JSON.stringify(allSlides().get(id))); delete w._id;
+  if (cfg.titles[id] != null) w.title = cfg.titles[id];
+  const modal = h('div', { class: 'ed-modal', onclick: e => { if (e.target === modal) closeForm(); } });
+  const box = h('div', { class: 'ed-dialog wide' });
+  modal.append(box); editor.append(modal);
+  const changed = cfg.edits[id] || cfg.titles[id] != null;
+  box.append(h('h2', {}, '✏️ تعديلُ نصوصِ الشّريحة: ' + (TYPE_NAMES[w.type] || '')),
+    h('p', { class: 'ed-hint' }, 'لتظليل كلمةٍ ضعيها بين نجمتين: *هكذا* • نصوصُ الأزرار الثّابتة تُعدَّل من «🔤 نصوص الأزرار والتّعليمات» في صفحة الإعدادات'),
+    ...(w.type === 'groups' ? [h('p', { class: 'ed-hint' }, '👥 أسماءُ المجموعات تُعدَّل من قسم «المجموعات»')] : []),
+    h('div', { class: 'ed-form' }, objFields(w)),
+    h('div', { class: 'ed-foot sticky' },
+      h('button', { type: 'button', class: 'ed-btn main', onclick: () => {
+        const backup = JSON.stringify(cfg);
+        cfg.edits[id] = w; delete cfg.titles[id];
+        if (!saveCfg()) { cfg = JSON.parse(backup); return; }
+        closeForm(); refresh('.ed-slides');
+      } }, '💾 حفظ'),
+      h('button', { type: 'button', class: 'ed-btn', onclick: closeForm }, 'إلغاء'),
+      changed ? h('button', { type: 'button', class: 'ed-btn danger', onclick: () => {
+        if (!confirm('إرجاع نصوص هذه الشّريحة كما كانت في الأصل؟')) return;
+        delete cfg.edits[id]; delete cfg.titles[id]; saveCfg(); closeForm(); refresh('.ed-slides');
+      } }, '↺ النّصّ الأصليّ') : null));
+  $('input,textarea', box)?.focus();
+}
+/* — نصوص الأزرار والتعليمات الثابتة — */
+function uiPanel() {
+  const list = [DEF_MSG.ok, DEF_MSG.bad, ...UI_LIST.filter(t => t !== DEF_MSG.ok && t !== DEF_MSG.bad)];
+  const rows = list.map(t => {
+    const inp = h('input', { type: 'text', oninput: () => { const v = inp.value.trim(); if (!v || v === t) delete cfg.ui[t]; else cfg.ui[t] = v; row.classList.toggle('chg', !!cfg.ui[t]); saveCfg(); } });
+    inp.value = cfg.ui[t] ?? t;
+    const row = h('label', { class: 'ed-field ed-ui' + (cfg.ui[t] ? ' chg' : '') }, lbl(t), inp);
+    return row;
+  });
+  const find = h('input', { type: 'search', placeholder: '🔎 ابحثي عن نصّ..', oninput: () => {
+    const q = find.value.trim(); rows.forEach((r, i) => { r.hidden = q && !(list[i] + ' ' + (cfg.ui[list[i]] || '')).includes(q); }); } });
+  return [h('h2', {}, '🔤 نصوصُ الأزرار والتّعليمات'),
+    h('p', { class: 'ed-hint' }, 'النّصوصُ الثّابتة داخل الشّرائح: الأزرار، ورسائل التّصحيح، والتّلميحات. عدّلي المربّع، والنّصُّ الأصليّ مكتوبٌ فوقه.'),
+    find, h('div', { class: 'ed-uilist' }, rows)];
+}
+
+/* — طريقة المشاركة (القرعة) — */
+function modePanel() {
+  const opt = (val, ico, name, desc) => h('label', { class: 'ed-mode' + (cfg.mode === val ? ' on' : '') },
+    h('input', { type: 'radio', name: 'mode', checked: cfg.mode === val, onchange: () => {
+      cfg.mode = val; saveCfg(); editor.querySelectorAll('.ed-mode').forEach(x => x.classList.toggle('on', x.querySelector('input').checked));
+    } }),
+    h('b', {}, ico + ' ' + name), h('small', {}, desc));
+  return [h('h2', {}, '🎲 القرعة'),
+    h('div', { class: 'ed-modes' },
+      opt('individual', '👤', 'فرديّة', 'تسحب اسمَ طالبة'),
+      opt('groups', '👥', 'مجموعات', 'تسحب مجموعةً وتعرض أعضاءها'),
+      opt('none', '🚫', 'بدون قرعة', 'يختفي زرّ 🎲')),
+    h('label', { class: 'ed-check' }, h('input', { type: 'checkbox', checked: cfg.noRepeat, onchange: e => { cfg.noRepeat = e.target.checked; saveCfg(); } }),
+      'لا يتكرّر الاسمُ حتّى تنتهي القائمة'),
+    h('p', { class: 'ed-hint' }, 'زرّ 🎲 يظهر في شريط التّحكّم أسفل العرض، أو اضغطي حرف (ق)')];
+}
+function teacherPanel() {
+  return [h('h2', {}, '👩‍🏫 المعلّمة'),
+    h('input', { type: 'text', value: cfg.teacher, placeholder: DEFAULT_TEACHER || 'اسم المعلّمة',
+      oninput: e => { cfg.teacher = e.target.value.trim(); saveCfg(); } }),
+    h('p', { class: 'ed-hint' }, 'يظهر الاسمُ في شريحة التّرحيب')];
+}
+function studentsPanel() {
+  const count = h('span', { class: 'ed-count' }, ar(cfg.students.length));
+  const ta = h('textarea', { rows: 8, placeholder: 'اكتبي اسمَ كلِّ طالبةٍ في سطر\nمثال:\nسارة\nنورة\nريم',
+    oninput: e => { cfg.students = [...new Set(e.target.value.split('\n').map(x => x.trim()).filter(Boolean))]; count.textContent = ar(cfg.students.length); saveCfg(); },
+    onchange: () => refresh('.ed-groups') });
+  ta.value = cfg.students.join('\n');
+  return [h('h2', {}, '👩‍🎓 الطّالبات ', count), ta];
+}
+function groupsPanel() {
+  const G = cfg.groups;
+  const names = G.map((g, i) => h('div', { class: 'ed-grow' },
+    h('input', { type: 'text', value: g, placeholder: 'اسم المجموعة', oninput: e => { G[i] = e.target.value; saveCfg(); },
+      onchange: () => refresh('.ed-groups') }),
+    h('span', { class: 'ed-count' }, ar(members(i).length)),
+    h('button', { type: 'button', class: 'ed-ic del', title: 'حذف المجموعة', disabled: G.length <= 1, onclick: () => {
+      G.splice(i, 1);
+      for (const n in cfg.assign) { if (cfg.assign[n] === i) delete cfg.assign[n]; else if (cfg.assign[n] > i) cfg.assign[n]--; }
+      saveCfg(); refresh('.ed-groups');
+    } }, '✕')));
+  const table = cfg.students.length ? h('div', { class: 'ed-assign' }, cfg.students.map(n => h('label', { class: 'ed-arow' },
+    h('span', {}, n),
+    h('select', { onchange: e => { if (e.target.value === '') delete cfg.assign[n]; else cfg.assign[n] = +e.target.value; saveCfg(); refresh('.ed-groups'); } },
+      h('option', { value: '' }, '— بدون —'),
+      G.map((g, i) => h('option', { value: i, selected: cfg.assign[n] === i }, g || 'مجموعة ' + ar(i + 1)))))))
+    : h('p', { class: 'ed-hint' }, 'أضيفي أسماءَ الطّالبات أوّلًا لتوزيعهنّ على المجموعات');
+  return [h('h2', {}, '👥 المجموعات'),
+    h('p', { class: 'ed-hint' }, 'أسماءُ المجموعاتِ تظهر في شريحةِ «تحدّي الصّف» وفي القرعة'),
+    names,
+    h('div', { class: 'ed-row-btns' },
+      h('button', { type: 'button', class: 'ed-btn', onclick: () => { G.push(''); saveCfg(); refresh('.ed-groups'); [...editor.querySelectorAll('.ed-grow input')].pop()?.focus(); } }, '➕ مجموعة'),
+      h('button', { type: 'button', class: 'ed-btn main', disabled: !cfg.students.length, onclick: () => {
+        cfg.assign = {}; shuffle([...cfg.students]).forEach((n, k) => { cfg.assign[n] = k % G.length; });
+        saveCfg(); refresh('.ed-groups'); sfx.pop();
+      } }, '🔀 توزيعٌ عشوائيّ')),
+    table];
+}
+function backupPanel() {
+  const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const c = JSON.parse(await f.text()); if (!c || c.v !== 1) throw 0;
+      cfg = { ...blankCfg(), ...c }; if (saveCfg()) { renderEditor(); toast('✅ تمّ استيرادُ الإعدادات'); } }
+    catch (er) { toast('⚠️ هذا الملفّ ليس نسخةً احتياطيّةً لهذا العرض'); }
+  } });
+  return [h('h2', {}, '💾 النّسخة الاحتياطيّة'),
+    h('div', { class: 'ed-row-btns' },
+      h('button', { type: 'button', class: 'ed-btn', onclick: () => {
+        const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(cfg)], { type: 'application/json' })), download: 'إعدادات-' + plain(LESSON.title).replace(/[\\/:*?"<>|]/g, '').slice(0, 40) + '.json' });
+        document.body.append(a); a.click(); a.remove();
+      } }, '⬇️ تنزيل نسخة'),
+      h('button', { type: 'button', class: 'ed-btn', onclick: () => file.click() }, '⬆️ استيراد نسخة'), file,
+      h('button', { type: 'button', class: 'ed-btn danger', onclick: () => {
+        if (!confirm('إرجاع العرض كما كان في الأصل؟ ستُحذف كلُّ التّعديلات والشّرائح المضافة وأسماء الطّالبات.')) return;
+        cfg = blankCfg(); localStorage.removeItem(CFG_KEY); drawn.s.length = drawn.g.length = 0; renderEditor(); toast('↺ عاد العرضُ لأصله');
+      } }, '↺ استعادة الأصل')),
+    h('p', { class: 'ed-hint' }, 'نزّلي نسخةً لنقل التّعديلات لجهازٍ أو متصفّحٍ آخر، ثمّ استورديها هناك')];
+}
+
 
 /* =====================================================================
    لوحة المفاتيح والفأرة واللمس
    ===================================================================== */
 window.addEventListener('keydown', e => {
   const t = e.target;
+  if (document.body.classList.contains('editing')) {                // صفحة الإعدادات مفتوحة: لا تنقّل
+    if (e.key === 'Escape') { e.preventDefault(); closeEditor(); }
+    return;
+  }
+  if (drawBox.classList.contains('on') && !(t && t.tagName === 'INPUT')) {
+    if (e.key === 'Escape') closeDraw();
+    else if ((e.key === 'Enter' || e.code === 'Space') && !e.repeat) $('.dr-btns .btn', drawBox)?.click();
+    e.preventDefault(); return;
+  }
   if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) {
     if (e.key === 'Escape') t.blur();
     return;                                                         // الكتابة داخل الحقل لا تحرّك العرض
@@ -2288,6 +3017,7 @@ window.addEventListener('keydown', e => {
     e.preventDefault();
   } else if (e.key === 'Home') { e.preventDefault(); go(0); }
   else if (e.key === 'End') { e.preventDefault(); go(SLIDES.length - 1); }
+  else if ((e.key === 'ق' || e.code === 'KeyR') && cfg.mode !== 'none') { e.preventDefault(); if (!e.repeat) openDraw(); }
   else if (e.key === 'ت' || e.code === 'KeyF') {                     // حرف (ت) = نفس زر F
     e.preventDefault(); if (!e.repeat) clap();
   }
@@ -2300,6 +3030,9 @@ $('#cPrev').onclick = prev;
 $('#cNext').onclick = next;
 $('#cClap').onclick = clap;
 $('#cHome').onclick = () => go(0);
+$('#cDraw').onclick = openDraw;
+$('#cEdit').onclick = openEditor;
+$('#cPen').onclick = () => { const id = SLIDES[cur]._id; openEditor(); id[0] === 'c' ? openForm(cfg.custom[id]._tpl, id) : openSlideForm(id); };
 $('#cFull').onclick = () => {
   const d = document, el = d.documentElement;
   if (!(d.fullscreenElement || d.webkitFullscreenElement)) {
@@ -2312,7 +3045,7 @@ $('#cFull').onclick = () => {
 
 // السحب باللمس (للسبورة الذكية)
 let tx = null, ty = null;
-addEventListener('touchstart', e => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+addEventListener('touchstart', e => { if (document.body.classList.contains('editing') || drawBox.classList.contains('on')) { tx = null; return; } if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
 addEventListener('touchend', e => {
   if (tx == null) return;
   const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
@@ -2320,8 +3053,8 @@ addEventListener('touchend', e => {
 }, { passive: true });
 
 // منع أي تمرير
-addEventListener('wheel', e => e.preventDefault(), { passive: false });
-addEventListener('touchmove', e => { if (!e.target.closest('input')) e.preventDefault(); }, { passive: false });
+addEventListener('wheel', e => { if (!e.target.closest('#editor')) e.preventDefault(); }, { passive: false });
+addEventListener('touchmove', e => { if (!e.target.closest('input,#editor')) e.preventDefault(); }, { passive: false });
 
 // إخفاء شريط التحكم تلقائيًا عند عدم تحريك الماوس
 let idleT;
@@ -2353,7 +3086,7 @@ function fit() {
   if (side) {
     if (ctr.parentNode !== document.body) document.body.appendChild(ctr);
     ctr.style.left = (l + free / 2) + 'px';
-    ctr.style.setProperty('--cw', Math.min(52, Math.floor(free - 18), Math.floor((VH - t - b - 90) / 6)) + 'px');
+    ctr.style.setProperty('--cw', Math.min(52, Math.floor(free - 18), Math.floor((VH - t - b - 120) / 9)) + 'px');
     $('#cNum').dataset.n = $('#cNum').textContent;
   } else {
     if (ctr.parentNode !== stage) stage.appendChild(ctr);
@@ -2389,10 +3122,8 @@ $('#wavePath').setAttribute('d', wavyRect(26, 24, 1894, 1056, 16, 150));
    التشغيل
    ===================================================================== */
 fit();
-SLIDES.forEach((_, i) => buildSlide(i));
-const start = Math.min(Math.max((parseInt(location.hash.slice(1), 10) || 1) - 1, 0), SLIDES.length - 1);
-cur = start;
-show(start, 1);
+cur = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+applyCfg();                                                         // يطبّق إعدادات المعلّمة المحفوظة ثم يبني الشرائح
 wake();
 </script>
 </body>
